@@ -78,3 +78,27 @@ def test_project_source_registry_is_consistent():
         and all(isinstance(topic, str) and topic.strip() for topic in record.get("topic", []))
         for record in records
     )
+
+
+def test_handbook_registry_has_curated_summary():
+    registry_path = Path(__file__).resolve().parents[1] / "data" / "source_registry.json"
+    records = load_registry(registry_path)
+    handbook = next(
+        record for record in records
+        if record["source_id"] == "HUBEI-RESIDENTIAL-COMMON-ISSUES-MANUAL-2023"
+    )
+    assert "knowledge_summary" in handbook
+    assert "防水层" in handbook["knowledge_summary"]
+
+
+def test_curated_handbook_summary_is_searchable(tmp_path):
+    registry_path = Path(__file__).resolve().parents[1] / "data" / "source_registry.json"
+    db_path = tmp_path / "knowledge.sqlite3"
+    assert import_registry(registry_path, db_path) >= 18
+
+    store = KnowledgeStore(db_path)
+    results = store.search("防水层")
+    assert any(
+        result["source_id"] == "HUBEI-RESIDENTIAL-COMMON-ISSUES-MANUAL-2023"
+        for result in results
+    )
