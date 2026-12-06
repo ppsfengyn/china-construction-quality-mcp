@@ -21,14 +21,31 @@
 
 首期采用 Python、SQLite 和全文检索（FTS5），先实现轻量、可本地运行、便于核验的数据底座；后续再评估向量检索、RAG 和更丰富的 MCP 工具。
 
-## 规划中的 MCP 工具
+## MCP 工具
 
 - `search_quality_knowledge`：按关键词检索知识条目。
 - `get_quality_document`：读取指定文件或知识条目详情。
 - `list_quality_sources`：查看知识来源及元数据。
 - `quality_knowledge_health`：检查本地知识库状态。
 
-以上为规划接口；以仓库实际实现为准。
+以上工具已在首期 MCP 服务入口中实现。
+
+## 本地安装与运行
+
+需要 Python 3.11 或更高版本。
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m construction_quality_mcp.import_registry
+python -m pytest -q
+```
+
+默认数据库位置为 `.data/knowledge.sqlite3`，可通过环境变量 `CQ_MCP_DB_PATH` 指定其他位置。重复导入同一 `source_id` 会更新原记录，不会重复新增。
+
+安装后可通过 `construction-quality-mcp` 启动 MCP 服务。服务以本地 SQLite 数据库为检索后端。
 
 ## 数据质量与合规原则
 
