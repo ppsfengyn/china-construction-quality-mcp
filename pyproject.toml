@@ -15,6 +15,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 construction-quality-mcp = "construction_quality_mcp.server:main"
+import-quality-registry = "construction_quality_mcp.import_registry:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
