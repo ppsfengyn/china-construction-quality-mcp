@@ -1,32 +1,33 @@
 import json
 
-from construction_quality_mcp.import_registry import import_registry
+import pytest
+
+from construction_quality_mcp.import_registry import import_registry, load_registry
 from construction_quality_mcp.storage import KnowledgeStore
+
+
+def write_registry(path, records):
+    path.write_text(json.dumps({"records": records}, ensure_ascii=False), encoding="utf-8")
 
 
 def test_import_registry_creates_searchable_records(tmp_path):
     registry_path = tmp_path / "registry.json"
     db_path = tmp_path / "knowledge.sqlite3"
-    registry_path.write_text(
-        json.dumps({
-            "records": [{
-                "source_id": "SAMPLE-001",
-                "title": "湖北工程质量监督资料示例",
-                "document_title": "工程质量监督办法",
-                "topic": ["质量监督", "工程验收"],
-                "source_type": "行政规范性文件",
-                "issuing_authority": "湖北省住房和城乡建设厅",
-                "document_number": "鄂建设规〔20XX〕1号",
-                "region": "湖北省",
-                "official_page_status": "官网标注有效",
-                "verification_status": "元数据已核验",
-                "source_url": "https://example.invalid/source",
-                "checked_on": "2026-12-06",
-                "notes": "仅用于测试。",
-            }]
-        }, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    write_registry(registry_path, [{
+        "source_id": "SAMPLE-001",
+        "title": "湖北工程质量监督资料示例",
+        "document_title": "工程质量监督办法",
+        "topic": ["质量监督", "工程验收"],
+        "source_type": "行政规范性文件",
+        "issuing_authority": "湖北省住房和城乡建设厅",
+        "document_number": "鄂建设规〔20XX〕1号",
+        "region": "湖北省",
+        "official_page_status": "官网标注有效",
+        "verification_status": "元数据已核验",
+        "source_url": "https://example.invalid/source",
+        "checked_on": "2026-12-06",
+        "notes": "仅用于测试。",
+    }])
 
     assert import_registry(registry_path, db_path) == 1
     assert import_registry(registry_path, db_path) == 1
@@ -37,3 +38,27 @@ def test_import_registry_creates_searchable_records(tmp_path):
     assert len(results) == 1
     assert results[0]["source_id"] == "SAMPLE-001"
     assert results[0]["verification_status"] == "元数据已核验"
+
+
+def test_registry_rejects_missing_source_id_or_title(tmp_path):
+    path = tmp_path / "invalid.json"
+    write_registry(path, [{"source_id": "MISSING-TITLE"}])
+    with pytest.raises(ValueError, match="source_id and title"):
+        load_registry(path)
+
+
+def test_registry_rejects_duplicate_source_ids(tmp_path):
+    path = tmp_path / "duplicate.json"
+    write_registry(path, [
+        {"source_id": "DUP-1", "title": "第一条"},
+        {"source_id": "DUP-1", "title": "第二条"},
+    ])
+    with pytest.raises(ValueError, match="Duplicate source_id"):
+        load_registry(path)
+
+
+def test_registry_rejects_non_object_record(tmp_path):
+    path = tmp_path / "bad-record.json"
+    write_registry(path, ["not-an-object"])
+    with pytest.raises(ValueError, match="must be JSON objects"):
+        load_registry(path)
