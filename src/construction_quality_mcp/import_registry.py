@@ -13,12 +13,28 @@ from .storage import KnowledgeStore
 
 def load_registry(path: Path) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Registry JSON must be an object.")
     records = payload.get("records")
     if not isinstance(records, list):
         raise ValueError("Registry JSON must contain a 'records' array.")
-    for record in records:
-        if not record.get("source_id") or not record.get("title"):
-            raise ValueError("Every source record must contain source_id and title.")
+
+    seen: set[str] = set()
+    for index, record in enumerate(records, start=1):
+        if not isinstance(record, dict):
+            raise ValueError(f"Registry record {index} must be JSON objects.")
+        source_id = record.get("source_id")
+        title = record.get("title")
+        if not isinstance(source_id, str) or not source_id.strip():
+            raise ValueError(f"Registry record {index} must contain a non-empty source_id.")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"Registry record {index} must contain a non-empty title.")
+        if source_id in seen:
+            raise ValueError(f"Duplicate source_id in registry: {source_id}")
+        seen.add(source_id)
+        topics = record.get("topic", [])
+        if not isinstance(topics, (list, str)):
+            raise ValueError(f"Registry record {index} topic must be a string or array.")
     return records
 
 
