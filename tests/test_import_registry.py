@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -43,7 +44,7 @@ def test_import_registry_creates_searchable_records(tmp_path):
 def test_registry_rejects_missing_source_id_or_title(tmp_path):
     path = tmp_path / "invalid.json"
     write_registry(path, [{"source_id": "MISSING-TITLE"}])
-    with pytest.raises(ValueError, match="source_id and title"):
+    with pytest.raises(ValueError, match="non-empty title"):
         load_registry(path)
 
 
@@ -62,3 +63,18 @@ def test_registry_rejects_non_object_record(tmp_path):
     write_registry(path, ["not-an-object"])
     with pytest.raises(ValueError, match="must be JSON objects"):
         load_registry(path)
+
+
+def test_project_source_registry_is_consistent():
+    registry_path = Path(__file__).resolve().parents[1] / "data" / "source_registry.json"
+    records = load_registry(registry_path)
+    source_ids = [record["source_id"] for record in records]
+    assert len(source_ids) == len(set(source_ids))
+    assert len(records) >= 18
+    assert all(record["title"].strip() for record in records)
+    assert all(record.get("source_url", "").startswith("https://") for record in records)
+    assert all(
+        isinstance(record.get("topic", []), list)
+        and all(isinstance(topic, str) and topic.strip() for topic in record.get("topic", []))
+        for record in records
+    )
