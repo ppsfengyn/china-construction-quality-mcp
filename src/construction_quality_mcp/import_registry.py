@@ -39,6 +39,10 @@ def load_registry(path: Path) -> list[dict[str, Any]]:
             raise ValueError(f"Registry record {index} topic must be a string or array.")
         if isinstance(topics, list) and any(not isinstance(topic, str) for topic in topics):
             raise ValueError(f"Registry record {index} topic entries must be strings.")
+        for field in ("notes", "knowledge_summary"):
+            value = record.get(field, "")
+            if not isinstance(value, str):
+                raise ValueError(f"Registry record {index} {field} must be a string.")
     return records
 
 
@@ -54,6 +58,7 @@ def import_registry(registry_path: Path, db_path: Path | None = None) -> int:
         content_parts = [
             record.get("document_title", ""),
             "主题：" + "、".join(topics),
+            record.get("knowledge_summary", ""),
             record.get("notes", ""),
         ]
         store.add_document({
@@ -84,7 +89,7 @@ def main() -> None:
         "--registry",
         type=Path,
         default=Path("data/source_registry.json"),
-        help="Path to the reviewed source registry JSON.",
+        help="Path to the reviewed JSON source registry.",
     )
     parser.add_argument(
         "--db",
