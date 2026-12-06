@@ -95,7 +95,25 @@ class KnowledgeStore:
                 """,
                 (query, max(1, min(limit, 100))),
             ).fetchall()
-            return [dict(row) for row in rows]
+            if rows:
+                return [dict(row) for row in rows]
+            # SQLite's default FTS tokenizer does not reliably segment Chinese text.
+            # Fall back to literal substring matching so short Chinese terms still work.
+            pattern = f"%{query.strip()}%"
+            fallback_rows = connection.execute(
+                """
+                SELECT id, title, document_number, issuing_authority, region,
+                       status, source_url,
+                       substr(content, 1, 240) AS excerpt
+                FROM documents
+                WHERE title LIKE ? OR content LIKE ? OR document_number LIKE ?
+                   OR issuing_authority LIKE ?
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (pattern, pattern, pattern, pattern, max(1, min(limit, 100))),
+            ).fetchall()
+            return [dict(row) for row in fallback_rows]
 
     def get_document(self, document_id: int) -> dict[str, Any] | None:
         with self.connect() as connection:
