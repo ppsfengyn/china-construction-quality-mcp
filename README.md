@@ -73,6 +73,8 @@ python -m pytest -q
 - `data/source_registry.json`：首批湖北省和襄阳市公开资料元数据登记表。
 - `docs/initial-source-review-2026-12-06.md`：来源核验记录、版本替代提示和襄阳资料缺口。
 - `docs/quality-supervision-topic-map.md`：工程质量监督知识分类框架。
+- `docs/beam-column-joint-concrete-supervision.md`：梁（板）柱（墙）节点混凝土专项监督要点及来源核验边界。
+- `docs/assistant-response-standard.md`：AI 助手证据等级、适用性核对、现场检查与整改闭环回答标准。
 - `docs/official-source-portals.md`：湖北省、襄阳市和标准信息官方入口及采集顺序。
 
 注意：来源目录记录的是官方页面元数据和核验状态，不等于已取得、审阅并获准再发布全部标准或文件全文。襄阳业主查验资料目前仅登记为地方实践报道，等待主管部门原始文件核验。
