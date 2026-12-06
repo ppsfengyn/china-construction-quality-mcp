@@ -73,11 +73,11 @@
       "effective_from": "",
       "effective_to": "",
       "official_page_status": "官网主动公开文件目录列示；具体文号、正文和附件待打开原文核验",
-      "verification_status": "已在省住建厅其他主动公开文件目录检索到该标题和发布日期；尚未获取独立详情页及附件，不作为条文级依据",
+      "verification_status": "已核验省住建厅官网主动公开目录中的标题和发布日期；另找到第三方转载的通知及指引正文，但省厅独立详情页和官方附件仍待取得，技术细节暂不作为正式条文引用",
       "region": "湖北省",
       "source_url": "https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/",
       "checked_on": "2026-12-06",
-      "notes": "该指引与主体结构监督高度相关。需继续获取正式通知及附件，确认其技术要求、适用范围、发布文号和是否含强制性要求。目录页仅证明该文件条目存在，不替代原文。"
+      "notes": "省住建厅官网目录列示该文件，发布日期2026-11-16。第三方转载页（https://www.global-good.cn/index/article/index/7205.html）刊载通知及指引内容，可作检索线索和交叉核对，不替代官方原件。正式用于监督检查或执法前，须取得省厅官方通知及附件，核对文号、全文、适用范围和条文表述。"
     },
     {
       "source_id": "HUBEI-DB42-1908-2022",
@@ -171,6 +171,30 @@
       "source_url": "https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202601/t20260119_5858009.shtml",
       "checked_on": "2026-12-06",
       "notes": "只登记官方公告元数据。正式引用条文前，应从合法标准渠道取得标准正式文本并核验版本。"
+    },
+    {
+      "source_id": "HUBEI-OWNER-INSPECTION-GUIDE-2025",
+      "title": "关于印发《新建住宅工程“先验房后收房”工作指南》的通知",
+      "document_title": "新建住宅工程“先验房后收房”工作指南",
+      "document_number": "*",
+      "source_type": "工作指南及配套通知",
+      "topic": [
+        "住宅工程",
+        "业主查验",
+        "交付质量",
+        "问题整改闭环"
+      ],
+      "issuing_authority": "湖北省住房和城乡建设厅",
+      "published_on": "2025-06-04",
+      "document_date": "2025-06-04",
+      "effective_from": "",
+      "effective_to": "",
+      "official_page_status": "省住建厅官网其他主动公开文件；页面标注有效",
+      "verification_status": "已核验省住建厅官网通知元数据及附件PDF前部条文；后续条款需继续完整审阅",
+      "region": "湖北省",
+      "source_url": "https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202506/t20250609_5683545.shtml",
+      "checked_on": "2026-12-06",
+      "notes": "指南规定本省新建商品住宅和保障性住宅实行“先验房后收房”；业主查验由建设单位组织，主管部门督促落实。正式使用时应完整审阅指南全部条款，区分竣工验收、业主查验和房屋交付条件。"
     },
     {
       "source_id": "HUBEI-QS-OWNER-RESP-2022-002",
@@ -294,6 +318,57 @@
       "source_url": "https://zjt.hubei.gov.cn/bmdt/dtyw/zjyw/202609/t20260907_6008160.shtml",
       "checked_on": "2026-12-06",
       "notes": "报道提及住宅质量常见问题防治、城镇住宅堵漏裂臭整治、城市更新工程质量安全监管、装配式建筑质量安全监管、检测市场专项整治；襄阳市住房和城市更新局交流了专项整治经验。该报道仅作为政策动态线索。"
+    },
+    {
+      "source_id": "HUBEI-RESIDENTIAL-COMMON-ISSUES-MANUAL-2023",
+      "title": "关于推广使用《住宅工程质量常见问题防治手册》的通知",
+      "document_title": "住宅工程质量常见问题防治手册",
+      "document_number": "厅头〔2023〕2598号",
+      "source_type": "工作通知及配套技术参考手册",
+      "topic": [
+        "住宅工程质量通病",
+        "隔声",
+        "开裂",
+        "渗漏",
+        "外墙保温"
+      ],
+      "issuing_authority": "湖北省住房和城乡建设厅",
+      "published_on": "2023-12-20",
+      "document_date": "2023-12-19",
+      "effective_from": "",
+      "effective_to": "",
+      "official_page_status": "省住建厅官网页面标注有效",
+      "verification_status": "已核验省住建厅官网通知正文及附件名称；手册全文尚未逐页审阅",
+      "region": "湖北省",
+      "source_url": "https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202312/t20231220_5009978.shtml",
+      "checked_on": "2026-12-06",
+      "notes": "通知聚焦隔声差、开裂、渗漏、外墙保温易脱落四类常见问题并印发配套手册。手册作为防治技术参考，不能脱离现行强制性规范、设计文件和项目条件单独作为处罚依据。"
+    },
+    {
+      "source_id": "MOHURD-RESIDENTIAL-QUALITY-REMEDIATION-2025-25",
+      "title": "住房城乡建设部办公厅关于开展城镇住宅工程质量问题重点整治的通知",
+      "document_title": "城镇住宅工程质量问题重点整治",
+      "document_number": "建办质〔2025〕25号",
+      "source_type": "部委工作通知",
+      "topic": [
+        "住宅工程",
+        "隔声",
+        "防串味",
+        "防水",
+        "材料进场检验",
+        "实体性能检测"
+      ],
+      "issuing_authority": "住房和城乡建设部办公厅",
+      "published_on": "2025-04-15",
+      "document_date": "2025-04-09",
+      "effective_from": "",
+      "effective_to": "",
+      "official_page_status": "住房城乡建设部官网公开通知",
+      "verification_status": "已核验公开正文；正式适用时仍需核对相关标准版本及地方配套要求",
+      "region": "全国",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/15/526765/article.html",
+      "checked_on": "2026-12-06",
+      "notes": "通知聚焦隔声、串味、渗漏等问题，提出设计审查、材料进场检验、实体性能检测和全链条监督检查要求。属于工作部署文件，具体验收与执法仍应落实到法律法规、强制性规范及适用标准。"
     },
     {
       "source_id": "XIANGYANG-HOUSING-QUALITY-CAMPAIGN-2026",
