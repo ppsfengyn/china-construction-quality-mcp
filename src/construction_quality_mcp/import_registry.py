@@ -29,12 +29,16 @@ def load_registry(path: Path) -> list[dict[str, Any]]:
             raise ValueError(f"Registry record {index} must contain a non-empty source_id.")
         if not isinstance(title, str) or not title.strip():
             raise ValueError(f"Registry record {index} must contain a non-empty title.")
+        if source_id != source_id.strip():
+            raise ValueError(f"Registry record {index} source_id must not contain surrounding whitespace.")
         if source_id in seen:
             raise ValueError(f"Duplicate source_id in registry: {source_id}")
         seen.add(source_id)
         topics = record.get("topic", [])
         if not isinstance(topics, (list, str)):
             raise ValueError(f"Registry record {index} topic must be a string or array.")
+        if isinstance(topics, list) and any(not isinstance(topic, str) for topic in topics):
+            raise ValueError(f"Registry record {index} topic entries must be strings.")
     return records
 
 
