@@ -72,7 +72,13 @@ def test_project_source_registry_is_consistent():
     assert len(source_ids) == len(set(source_ids))
     assert len(records) >= 18
     assert all(record["title"].strip() for record in records)
-    assert all(record.get("source_url", "").startswith("https://") for record in records)
+    # 襄阳市住新局站点 https 证书与域名不匹配，官方页面只能以 http 打开，
+    # 故仅对该官方域名放行 http，其余来源仍须 https。
+    assert all(
+        record.get("source_url", "").startswith("https://")
+        or record.get("source_url", "").startswith("http://szjj.xiangyang.gov.cn/")
+        for record in records
+    )
     assert all(
         isinstance(record.get("topic", []), list)
         and all(isinstance(topic, str) and topic.strip() for topic in record.get("topic", []))
